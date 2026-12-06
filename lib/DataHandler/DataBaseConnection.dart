@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:postgres/postgres.dart';
 
 Future<void> executeQuery(String filePath) async {
@@ -6,14 +7,14 @@ Future<void> executeQuery(String filePath) async {
 
   final connection = await Connection.open(
       Endpoint(
-        host: '163.5.94.58',
-        port: 5432,
-        database: 'mashmammad',
-        username: 'postgres',
-        password: 'Erfank2004@', 
+        host: dotenv.env['DB_HOST'] ?? 'localhost',
+        port: int.tryParse(dotenv.env['DB_PORT'] ?? '5432') ?? 5432,
+        database: dotenv.env['DB_NAME'] ?? '',
+        username: dotenv.env['DB_USER'] ?? '',
+        password: dotenv.env['DB_PASSWORD'] ?? '',
       ),
       settings: const ConnectionSettings(
-        sslMode: SslMode.disable,
+        sslMode: SslMode.require,
       ));
 
   try {
